@@ -1,29 +1,181 @@
-<!doctype html>
-<html lang="zh-CN">
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#ffffff">
-<title>Xqbilience · 研究与旅行</title>
-<link rel="icon" type="image/jpeg" href="smile.jpg">
-<link rel="apple-touch-icon" href="smile.jpg">
-<link rel="stylesheet" href="style.css?v=smile">
+  <title>Xqbilience · 研究与旅行</title>
+
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Xqbilience 的个人主页，记录图学习、小样本学习、旅行摄影和随笔。">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Xqbilience">
+  <meta property="og:description" content="Xqbilience 的个人主页，记录图学习、小样本学习、旅行摄影和随笔。">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" href="smile.jpg" type="image/jpeg">
+
+  <!-- Apply the saved theme before first paint to avoid a light/dark flash -->
+  <script>
+    (function() {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) {}
+      var dark = saved === 'dark';
+      document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+
+
+
+  <link rel="apple-touch-icon" href="smile.jpg">
+  <link rel="stylesheet" href="assets/css/theme-luka.css">
+  <link rel="stylesheet" href="style.css?v=luka1">
 </head>
-<body>
-<header class="wrap">
-  <a class="brand" href="#home" aria-label="Xqbilience 首页"><img src="smile.jpg" alt="" width="40" height="40">Xqbilience</a>
-  <nav aria-label="主导航">
-    <a href="#home">首页</a><a href="#research">研究</a><a href="#photos">摄影</a><a href="#journal">随笔</a><a href="#about">关于</a>
+<body class="theme-luka" id="home">
+  <nav class="top-nav" aria-label="主导航">
+    <div class="nav-container">
+      <div class="nav-left"><a href="#home">Home</a></div>
+      <div class="nav-right">
+        <a class="nav-link" href="#photos">Photos</a>
+        <a class="nav-link" href="#journal">Journal</a>
+        <button id="themeToggle" class="theme-toggle" aria-label="切换深色模式" title="切换深色模式"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M20.8 14A9.5 9.5 0 0 1 10 3.2 9.2 9.2 0 1 0 20.8 14Z"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+      </div>
+    </div>
   </nav>
-  <a class="github" href="https://github.com/Xqbilience" target="_blank" rel="noopener" aria-label="访问 GitHub 主页"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.335-1.756-1.335-1.756-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.295-1.552 3.3-1.23 3.3-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.29 0 .316.21.694.825.576C20.565 22.092 24 17.595 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
-</header>
-<main class="wrap" tabindex="-1"></main>
-<footer class="wrap"><span>Xqbilience</span><span>个人主页 Demo · AI 生成的示例照片与文案</span></footer>
-<dialog aria-label="照片浏览器">
-  <div class="viewer-bar"><div id="counter"></div><button class="close" aria-label="关闭照片">×</button></div>
-  <div class="stage"><img alt=""></div>
-  <div class="viewer-bar"><span id="legend" aria-live="polite"></span><div class="controls"></div></div>
-</dialog>
-<script src="app.js"></script>
+  <div class="wrapper">
+    <header class="sidebar">
+      <div class="profile-card">
+        <a class="image avatar" href="#home" aria-label="回到首页"><img src="smile.jpg" alt="Xqbilience 的笑脸头像" width="200" height="200"></a>
+        <h1 class="site-name">Xqbilience</h1>
+        <p class="site-tagline"><span>Graph &amp; Few-Shot Learning</span><span>Travel Photography</span></p>
+        <div class="social-icons">
+          <a href="https://github.com/Xqbilience" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.335-1.756-1.335-1.756-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.295-1.552 3.3-1.23 3.3-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.29 0 .316.21.694.825.576C20.565 22.092 24 17.595 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+          <a href="#research" title="研究笔记" aria-label="研究笔记"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4a2 2 0 0 1 2-2h13v20H6a2 2 0 0 1-2-2zM4 20a2 2 0 0 1 2-2h13M8 7h7M8 11h5"/></svg></a>
+          <a href="#photos" title="旅行相册" aria-label="旅行相册"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h4l2-3h6l2 3h4a1.5 1.5 0 0 1 1.5 1.5v12A1.5 1.5 0 0 1 21 21H3a1.5 1.5 0 0 1-1.5-1.5v-12A1.5 1.5 0 0 1 3 6Z"/><circle cx="12" cy="13" r="4"/></svg></a>
+          <a href="#journal" title="旅行随笔" aria-label="旅行随笔"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 15 12-12a2 2 0 0 1 3 0l2 2a2 2 0 0 1 0 3L9 20l-7 2zM14 5l5 5M4 15l5 5"/></svg></a>
+        </div>
+      </div>
+      <nav class="side-nav" aria-label="页面目录">
+        <a href="#about">About</a>
+        <a href="#research">Research Notes</a>
+        <a href="#photos">Photography</a>
+        <a href="#journal">Journal</a>
+      </nav>
+    </header>
+    <main class="content">
+      <section class="section" id="about">
+        <h2 class="section-title">About Me</h2>
+        <div class="section-body">
+          <p>你好，我是 <strong>Xqbilience</strong>。我对图学习和小样本学习感兴趣，尤其好奇模型怎样从少量标注中学会识别新的类别。</p>
+          <p>合上电脑，我喜欢带着相机去旅行。这里有<a href="#photos">沿途的风景</a>和几篇旅行<a href="#journal">随笔</a>。</p>
+          <p class="opportunity-note"><strong>从照片聊起</strong>　如果雪山、街巷和湖泊各有五张样片，模型会怎样给下一张旅行照分类？读一读<a href="#research/prototypes">原型网络笔记</a>。</p>
+          <div class="cv-row">
+            <a class="btn-cv" href="https://github.com/Xqbilience" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.335-1.756-1.335-1.756-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.295-1.552 3.3-1.23 3.3-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.29 0 .316.21.694.825.576C20.565 22.092 24 17.595 24 12.297c0-6.627-5.373-12-12-12"/></svg> GitHub</a>
+            <a class="more" href="#research">阅读研究笔记</a>
+          </div>
+        </div>
+      </section>
+      <section class="section" id="research">
+        <h2 class="section-title">Research Notes</h2>
+        <div class="section-body exp-list">
+          <details id="research/meta-gnn">
+            <summary class="experience-item">
+              <span class="institution-logo"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6l8-3 6 9-7 8-8-5 1-9 7 14 1-17-9 12 15-3L5 6"/><circle fill="currentColor" cx="5" cy="6" r="1.6"/><circle fill="currentColor" cx="13" cy="3" r="1.6"/><circle fill="currentColor" cx="19" cy="12" r="1.6"/><circle fill="currentColor" cx="12" cy="20" r="1.6"/><circle fill="currentColor" cx="4" cy="15" r="1.6"/></svg></span>
+              <span class="experience-content">
+                <span class="exp-title">Meta-GNN</span>
+                <span class="exp-detail">图上的小样本节点分类</span>
+              </span>
+            </summary>
+            <div class="reading">
+              <p>把一批论文画成一张图。每个节点是一篇论文，两篇论文之间的引用关系就是一条边。现在出现了几个新的研究方向，每个方向只有两三篇论文被标注过。能不能借助整张引用图，判断其他论文属于哪个方向？</p>
+              <p>图神经网络会聚合邻居的信息。一篇论文的摘要很短时，它引用了哪些工作也能提供线索。但标签太少，直接训练一个新分类器很容易记住那几篇样本。</p>
+              <p>Meta-GNN 借用了元学习的思路。训练时反复抽取小任务，在每个任务里先用几条标注更新模型，再用另一组样本检查效果。外层更新希望找到一组容易适应新任务的初始参数。</p>
+              <p>读代码时可以追踪两次更新各自用到了哪些节点。把任务内的适应和跨任务的学习分开看，训练循环就清楚多了。</p>
+              <div class="resources"><a href="https://arxiv.org/abs/1905.09718" target="_blank" rel="noopener">阅读原论文</a><a href="https://github.com/Xqbilience/Meta-GNN" target="_blank" rel="noopener">查看代码</a></div>
+            </div>
+          </details>
+          <details id="research/prototypes">
+            <summary class="experience-item">
+              <span class="institution-logo"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle fill="currentColor" cx="5" cy="5" r="1.75" stroke="none"/><circle fill="currentColor" cx="10" cy="4" r="1.75" stroke="none"/><circle fill="currentColor" cx="8" cy="9" r="1.75" stroke="none"/><circle fill="currentColor" cx="17" cy="10" r="1.75" stroke="none"/><circle fill="currentColor" cx="21" cy="13" r="1.75" stroke="none"/><circle fill="currentColor" cx="16" cy="15" r="1.75" stroke="none"/><circle fill="currentColor" cx="4" cy="17" r="1.75" stroke="none"/><circle fill="currentColor" cx="9" cy="16" r="1.75" stroke="none"/><circle fill="currentColor" cx="7" cy="21" r="1.75" stroke="none"/></svg></span>
+              <span class="experience-content">
+                <span class="exp-title">Prototypical Networks</span>
+                <span class="exp-detail">用原型网络理解小样本学习</span>
+              </span>
+            </summary>
+            <div class="reading">
+              <p>假设要把旅行照片分成雪山、街巷和湖泊三类，每类只给了五张样片。新来一张照片，怎样判断它更像哪一组？</p>
+              <p>原型网络先用同一个编码器，把所有照片变成向量。把同一类的五个向量取平均，就得到了这个类别的原型。新照片经过同一个编码器后，与哪个原型距离最近，就会被分到哪一类。</p>
+              <p>关键在于距离有没有意义。训练时，每轮都用支持集算出原型，再用查询集检验分类。预测的误差会反过来调整编码器，让同类图片的表示更接近。</p>
+              <p>有个很直观的对照实验。固定一张查询照片，分别用一张和五张样片计算原型，看看哪一类的中心移动最大。这个变化能帮我们理解选样对结果的影响。</p>
+              <div class="resources"><a href="https://arxiv.org/abs/1703.05175" target="_blank" rel="noopener">阅读原论文</a><a href="https://github.com/Xqbilience/prototypical-network-pytorch" target="_blank" rel="noopener">查看代码</a></div>
+            </div>
+          </details>
+        </div>
+      </section>
+      <section class="section" id="photos">
+        <h2 class="section-title">Photography</h2>
+        <div class="album">
+          <button type="button" class="photo" data-photo="0" aria-label="放大照片，镰仓，夏日午后"><img width="764" height="508" src="photos/kamakura.webp" alt="江之电穿过海边道口，远处的海面闪着光"><span><b>镰仓</b>夏日午后</span></button>
+          <button type="button" class="photo" data-photo="1" aria-label="放大照片，川西，雪线上的晚霞"><img width="764" height="508" src="photos/sichuan.webp" alt="薄云下的雪山被晚霞染成橘粉色"><span><b>川西</b>雪线上的晚霞</span></button>
+          <button type="button" class="photo" data-photo="2" aria-label="放大照片，京都，秋天的石板路"><img width="764" height="508" src="photos/kyoto.webp" alt="枫叶下的木屋和石板路，远处露出一座塔"><span><b>京都</b>秋天的石板路</span></button>
+          <button type="button" class="photo" data-photo="3" aria-label="放大照片，大理，洱海的风"><img width="764" height="508" src="photos/dali.webp" alt="一艘白帆船从树影下的蓝色湖面驶过"><span><b>大理</b>洱海的风</span></button>
+        </div>
+      </section>
+      <section class="section" id="journal">
+        <h2 class="section-title">Journal</h2>
+        <div class="section-body exp-list">
+          <details id="journal/crossing">
+            <summary class="experience-item">
+              <span class="experience-content"><span class="exp-title">等一班沿海的电车</span><span class="exp-period">镰仓</span></span>
+            </summary>
+            <div class="reading">
+              <button type="button" class="photo" data-photo="0" aria-label="放大照片，镰仓，夏日午后"><img width="764" height="508" src="photos/kamakura.webp" alt="江之电穿过海边道口，远处的海面闪着光"></button>
+              <p>坡道尽头的栏杆落下来时，海面刚好亮了一下。骑车的人停在白线后面，单脚撑地。路边的绣球花已经晒蔫了，几片花瓣贴着矮墙。</p>
+              <p>我原先想等道口彻底空下来，留一张只有海和铁轨的照片。电车来了，车窗一格一格地框住海，又把海还回来。有人拎着菜，有人打着盹。</p>
+              <p>回去翻照片，最喜欢的却是车头刚进来的一张。一个戴草帽的人站在栏杆前，和我一起看着同一片海。</p>
+            </div>
+          </details>
+          <details id="journal/light">
+            <summary class="experience-item">
+              <span class="experience-content"><span class="exp-title">山顶比山谷多出的几分钟</span><span class="exp-period">川西</span></span>
+            </summary>
+            <div class="reading">
+              <button type="button" class="photo" data-photo="1" aria-label="放大照片，川西，雪线上的晚霞"><img width="764" height="508" src="photos/sichuan.webp" alt="薄云下的雪山被晚霞染成橘粉色"></button>
+              <p>山谷里已经辨不清树的颜色，雪峰上却还剩下一小片粉红。相机架在路边，隔一会儿按一下快门。拍的时候，几乎觉察不到变化。</p>
+              <p>晚上把照片排在一起看，光从整面山坡退到山脊，再缩到峰顶的一个点。最后一张，点也消失了。</p>
+              <p>我把最后那张也留下了。少了它，就很难说清楚天是怎样黑下来的。</p>
+            </div>
+          </details>
+          <details id="journal/sail">
+            <summary class="experience-item">
+              <span class="experience-content"><span class="exp-title">给白帆留一点空白</span><span class="exp-period">大理</span></span>
+            </summary>
+            <div class="reading">
+              <button type="button" class="photo" data-photo="3" aria-label="放大照片，大理，洱海的风"><img width="764" height="508" src="photos/dali.webp" alt="一艘白帆船从树影下的蓝色湖面驶过"></button>
+              <p>湖边有棵树，枝叶低得几乎碰到肩膀。站在树下，取景框里装得下三层蓝色，近处的水、远处的山，还有被云切开的天空。</p>
+              <p>白帆从左边出现。按下快门的第一张，船紧挨着叶子，像被挂住了。又等了一会儿，船驶到开阔的水面，两边都有了风。</p>
+              <p>原来取景框已经摆好了，剩下的事只是多站一会儿。</p>
+            </div>
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <p>照片与文案为 AI 生成的展示样例。<br>
+        <span class="template-credit"><a href="https://github.com/wzsyyh/luka-homepage-template">Luka Homepage</a> by <a href="https://wzsyyh.github.io/">Yuheng Yang</a></span>
+      </p>
+    </footer>
+  </div>
+  <dialog aria-label="旅行相册">
+    <div class="viewer-bar"><span id="counter"></span><button class="close" aria-label="关闭照片">×</button></div>
+    <div class="stage"><img alt=""></div>
+    <div class="viewer-bar"><span id="legend" aria-live="polite"></span>
+      <div class="controls"><button data-step="-1" aria-label="上一张">‹</button><button data-step="1" aria-label="下一张">›</button></div>
+    </div>
+  </dialog>
+  <script src="assets/js/theme.js"></script>
+  <script src="app.js?v=luka1"></script>
 </body>
 </html>
